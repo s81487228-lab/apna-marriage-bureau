@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7d294d">
+<title>Apna Marriage Bureau — Demo</title>
+<style>
+:root{--plum:#7d294d;--rose:#f8eaf0;--ink:#2b2025;--muted:#74666d;--line:#eadde3;--bg:#fffafc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#702441,#a64d70);color:white;padding:24px 18px 20px;border-radius:0 0 24px 24px}
+.wrap{max-width:760px;margin:auto;padding:0 15px}
+.brand{font-size:23px;font-weight:800;letter-spacing:.2px}.tag{opacity:.9;font-size:13px;margin-top:4px}
+.demo{display:inline-block;margin-top:12px;background:#fff;color:#762746;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.5px}
+nav{display:flex;gap:8px;margin:16px 0;overflow:auto}
+nav button,.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer}
+nav button{background:#f3e6ec;color:#71304b;white-space:nowrap}nav button.active,.btn.primary{background:var(--plum);color:white}
+main{padding:8px 0 35px}.notice{background:#fff3d9;border:1px solid #f0d9a5;padding:12px;border-radius:13px;font-size:12px;line-height:1.5;margin:12px 0 17px}
+h2{font-size:19px;margin:18px 0 10px}.muted{color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar input,.toolbar select{flex:1;min-width:135px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);font:inherit;margin-top:5px}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 3px 14px #5d26300b}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--rose);font-size:22px}
+.row{display:flex;align-items:center;gap:11px}.name{font-weight:800;font-size:16px}.meta{font-size:12px;color:var(--muted);margin-top:3px}
+.pill{display:inline-block;background:#f8edf2;color:#78334f;padding:5px 8px;border-radius:20px;font-size:11px;margin:8px 4px 0 0}
+.btn{margin-top:12px}.btn.secondary{background:#f4e9ee;color:#74304c}
+.panel{display:none}.panel.active{display:block}
+form{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 10px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2d2026;color:#fff;padding:11px 16px;border-radius:12px;display:none;max-width:90%;font-size:13px}
+@media(max-width:420px){.two{grid-template-columns:1fr}.brand{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">♡ Apna Marriage Bureau</div>
+  <div class="tag">Rishta profiles ka simple demo</div>
+  <span class="demo">DEMO VERSION · SAMPLE DATA ONLY</span>
+</div></header>
+<main class="wrap">
+  <div class="notice"><b>सिर्फ Demo:</b> यह वेबसाइट अभी किसी सर्वर पर जानकारी सेव नहीं करती। नीचे दिखाए गए प्रोफाइल काल्पनिक हैं। असली लोगों की फोटो, फोन नंबर या निजी जानकारी यहाँ न डालें। वास्तविक सेवा शुरू करने से पहले वयस्क जिम्मेदार व्यक्ति की निगरानी में सुरक्षा, सहमति और कानूनी नियम तय करें।</div>
+  <nav>
+    <button class="active" data-tab="home">प्रोफाइल देखें</button>
+    <button data-tab="create">डेमो प्रोफाइल बनाएँ</button>
+    <button data-tab="about">जानकारी</button>
+  </nav>
+  <section id="home" class="panel active">
+    <h2>उपलब्ध डेमो प्रोफाइल</h2>
+    <div class="muted">सभी नाम और विवरण केवल उदाहरण के लिए हैं।</div>
+    <div class="toolbar">
+      <input id="search" placeholder="शहर या शिक्षा खोजें…" aria-label="खोजें">
+      <select id="gender"><option value="">सभी प्रोफाइल</option><option value="पुरुष">पुरुष</option><option value="महिला">महिला</option></select>
+    </div>
+    <div id="profiles" class="grid"></div>
+  </section>
+  <section id="create" class="panel">
+    <h2>डेमो प्रोफाइल फॉर्म</h2>
+    <p class="muted">यह फॉर्म केवल ब्राउज़र में अस्थायी preview बनाता है। पेज refresh करने पर नया प्रोफाइल हट जाएगा।</p>
+    <form id="profileForm">
+      <label>पूरा नाम (काल्पनिक नाम इस्तेमाल करें)<input name="name" required maxlength="40" placeholder="जैसे: Demo User"></label>
+      <div class="two">
+        <label>आयु (केवल 21+)<input name="age" type="number" min="21" max="80" required placeholder="उम्र"></label>
+        <label>प्रोफाइल<select name="gender" required><option value="">चुनें</option><option>पुरुष</option><option>महिला</option></select></label>
+      </div>
+      <div class="two">
+        <label>शहर<input name="city" required maxlength="40" placeholder="जैसे: Ajmer"></label>
+        <label>शिक्षा<input name="education" maxlength="50" placeholder="जैसे: Graduate"></label>
+      </div>
+      <label>काम / व्यवसाय<input name="work" maxlength="50" placeholder="जैसे: Demo occupation"></label>
+      <label>परिचय<textarea name="about" rows="3" maxlength="180" placeholder="काल्पनिक परिचय लिखें"></textarea></label>
+      <label style="font-weight:500"><input type="checkbox" required style="width:auto;margin-right:7px">मैं समझता/समझती हूँ कि यह केवल demo है और मैं असली निजी जानकारी नहीं डाल रहा/रही हूँ।</label>
+      <button class="btn primary" type="submit">डेमो प्रोफाइल जोड़ें</button>
+    </form>
+  </section>
+  <section id="about" class="panel">
+    <h2>इस Demo में क्या है?</h2>
+    <div class="card">
+      <p>✓ मोबाइल पर चलने वाला responsive design</p>
+      <p>✓ काल्पनिक sample profiles</p>
+      <p>✓ नाम/शहर/शिक्षा से search</p>
+      <p>✓ पुरुष / महिला filter</p>
+      <p>✓ अस्थायी profile preview form</p>
+      <hr style="border:0;border-top:1px solid var(--line)">
+      <p class="muted">अभी login, online database, messaging, contact sharing और permanent storage शामिल नहीं हैं। इन्हें सुरक्षित backend और access rules के साथ अलग से बनाना होगा।</p>
+    </div>
+  </section>
+</main>
+<footer>Apna Marriage Bureau · Prototype only · No real user data</footer>
+<div id="toast" role="status"></div>
+<script>
+const samples=[
+ {name:"Aarav Demo",age:27,gender:"पुरुष",city:"Ajmer",education:"B.Com",work:"Sample business",about:"यह एक काल्पनिक demo profile है।"},
+ {name:"Meera Demo",age:25,gender:"महिला",city:"Jaipur",education:"M.A.",work:"Sample teacher",about:"यह एक काल्पनिक demo profile है।"},
+ {name:"Kabir Demo",age:29,gender:"पुरुष",city:"Kota",education:"B.Tech",work:"Sample engineer",about:"यह एक काल्पनिक demo profile है।"}
+];
+let profiles=[...samples];
+const el=id=>document.getElementById(id);
+function showToast(msg){const t=el("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+function render(){
+ const q=el("search").value.toLowerCase().trim(),g=el("gender").value;
+ const list=profiles.filter(p=>(!g||p.gender===g)&&[p.name,p.city,p.education,p.work].join(" ").toLowerCase().includes(q));
+ el("profiles").innerHTML=list.length?list.map(p=>`<article class="card"><div class="row"><div class="avatar">${p.gender==="पुरुष"?"👤":"👤"}</div><div><div class="name">${escapeHtml(p.name)}</div><div class="meta">${p.age} वर्ष · ${escapeHtml(p.city)}</div></div></div><span class="pill">${escapeHtml(p.gender)}</span><span class="pill">${escapeHtml(p.education||"शिक्षा नहीं दी")}</span><span class="pill">${escapeHtml(p.work||"काम नहीं दिया")}</span><p class="muted">${escapeHtml(p.about||"Demo profile")}</p></article>`).join(""):'<div class="card muted">कोई प्रोफाइल नहीं मिली।</div>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));
+ document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));
+}));
+el("search").addEventListener("input",render);el("gender").addEventListener("change",render);
+el("profileForm").addEventListener("submit",e=>{
+ e.preventDefault();const f=new FormData(e.target),p=Object.fromEntries(f.entries());
+ p.age=Number(p.age);
+ if(p.age<21){showToast("इस demo में आयु 21 वर्ष या अधिक होनी चाहिए।");return;}
+ profiles.unshift(p);render();e.target.reset();
+ document.querySelector('nav button[data-tab="home"]').click();
+ showToast("Demo profile अस्थायी रूप से जोड़ दी गई।");
+});
+render();
+</script>
+</body>
+</html>
